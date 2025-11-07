@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #212529;
+    color: #f8f9fa;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+h1, h2 {
+    text-align: center;
+    color: #adb5bd;
+    /* ... (sisa style h1, h2) ... */
+    font-weight: 700;
+    font-size: 2.8rem;
+    margin-bottom: 40px;
+    color: #f8f9fa;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+h2 {
+    font-weight: 600;
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* =================================== */
+/* CONTAINER GLOBAL
+/* =================================== */
+.filter-container,
+.dashboard-grid {
+    max-width: 1800px;
+    margin: 30px auto;
+}
+
+/* =================================== */
+/* WADAH KONTEN (FILTER)
+/* =================================== */
+.filter-container {
+    background-color: #2c3034;
+    border-radius: 8px;
+    padding: 25px 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    border: 1px solid #3a3f44;
+    
+    display: flex;
+    flex-wrap: nowrap; /* Paksa sejajar di desktop */
+    justify-content: space-evenly;
+    gap: 20px;
+}
+
+/* =================================== */
+/* WADAH GRAFIK (CHART)
+/* =================================== */
+.chart-container {
+    background-color: #2c3034;
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    border: 1px solid #3a3f44;
+    
+    display: flex;
+    flex-direction: column;
+    /* height: 100%; <-- DIHAPUS DARI SINI */
+}
+
+/* Aturan untuk container chart utama (Yang besar/terenggang) */
+.chart-container-main {
+    height: 100%;
+}
+
+/* =================================== */
+/* LAYOUT GRID BARU (UNTUK DESKTOP)
+/* MENGGUNAKAN GRID AREAS
+/* =================================== */
+.dashboard-grid {
+    display: grid;
+    /* Definisikan kolom */
+    grid-template-columns: 2fr 1fr; 
+    gap: 30px;
+    
+    /* Definisikan TATA LETAK VISUAL di desktop */
+    grid-template-areas: 
+        "main-chart   sidebar-a"
+        "detail-chart sidebar-b";
+}
+
+/* Tetapkan setiap VISUALISASI ke AREANYA */
+.vis-1 { grid-area: sidebar-a; }
+.vis-2 { grid-area: main-chart; }
+.vis-3 { grid-area: sidebar-b; }
+.vis-4 { grid-area: detail-chart; }
+
+
+/* =================================== */
+/* DESAIN FILTER
+/* =================================== */
+.filter-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+}
+.filter-item label {
+    font-weight: 400;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: #ced4da;
+}
+.filter-item select {
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    padding: 10px 12px;
+    border: 1px solid #495057;
+    border-radius: 5px;
+    background-color: #343a40;
+    color: #f8f9fa;
+    width: 100%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    appearance: none;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23f8f9fa%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-6.5%200-12.3%203.2-16.1%208.1-3.8%204.9-4.7%2011-2.9%2016.5l138%20138c3.9%203.9%209.4%206.1%2015%206.1s11.1-2.2%2015-6.1l138-138c2.9-5.5%202-11.6-1.8-16.5z%22%2F%3E%3C%2Fsvg%3E');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 12px;
+}
+.filter-item select:hover { border-color: #007bff; }
+.filter-item select:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* =================================== */
+/* ELEMEN LAIN
+/* =================================== */
+.explanation {
+    text-align: center;
+    font-style: italic;
+    color: #adb5bd;
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
+canvas {
+    width: 100% !important;
+}
+
+/* =================================== */
+/* RESPONSIVE UNTUK HP (ANDROID)
+/* =================================== */
+@media (max-width: 960px) {
+    /* (KUNCI) Hapus grid dan jadikan block */
+    .dashboard-grid {
+        display: block; 
+    }
+    
+    /* (KUNCI) Pastikan ada jarak antar chart di HP */
+    .chart-container {
+        margin-bottom: 30px;
+    }
+
+    .filter-container {
+        flex-wrap: wrap;
+    }
+    .filter-item {
+        flex: 1 1 200px;
+    }
+    canvas {
+        height: auto !important;
+    }
+}

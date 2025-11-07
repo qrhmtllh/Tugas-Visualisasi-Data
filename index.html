@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas Visualisasi Data Penjualan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Dashboard Visualisasi Data Penjualan Toko Serba Ada</h1>
+
+    <div class="filter-container">
+        <div class="filter-item">
+            <label for="regionFilter">Pilih Wilayah (Region):</label>
+            <select id="regionFilter">
+                <option value="All">Semua Wilayah</option>
+            </select>
+        </div>
+        <div class="filter-item">
+            <label for="segmentFilter">Pilih Segmen Pelanggan:</label>
+            <select id="segmentFilter">
+                <option value="All">Semua Segmen</option>
+            </select>
+        </div>
+        <div class="filter-item">
+            <label for="yearFilter">Pilih Tahun:</label>
+            <select id="yearFilter">
+                <option value="All">Semua Tahun</option>
+            </select>
+        </div>
+        <div class="filter-item">
+            <label for="categoryFilter">Pilih Kategori:</label>
+            <select id="categoryFilter">
+                <option value="All">Semua Kategori</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="chart-container chart-container-main vis-1">
+            <h2>Visualisasi 1: Total Penjualan per Kategori</h2>
+            <canvas id="barChart"></canvas>
+            <p class="explanation">
+                Grafik ini dengan cepat menunjukkan kategori mana yang menjadi penyumbang penjualan terbesar. Ini adalah gambaran umum tingkat tinggi dari area bisnis kita. Saat Anda menggunakan filter, Anda dapat melihat apakah "Technology" selalu menjadi yang teratas, atau jika "Furniture" lebih laku di wilayah atau segmen pelanggan tertentu.
+            </p>
+        </div>
+
+        <div class="chart-container chart-container-main vis-2">
+            <h2>Visualisasi 2: Tren Penjualan dari Waktu ke Waktu</h2>
+            <canvas id="lineChart"></canvas>
+            <p class="explanation">
+                Ini adalah grafik terpenting untuk melihat "kesehatan" bisnis. Kita dapat melihat apakah penjualan secara keseluruhan meningkat dari tahun ke tahun. Selain itu, kita bisa melihat pola yang jelas, seperti penjualan yang sering memuncak menjelang akhir tahun (November/Desember) dan melambat di awal tahun (Januari/Februari).
+            </p>
+        </div>
+
+        <div class="chart-container vis-3">
+            <h2>Visualisasi 3: Proporsi Penjualan per Segmen</h2>
+            <canvas id="pieChart"></canvas>
+            <p class="explanation">
+                Grafik ini menunjukkan segmen pelanggan mana yang paling dominan. Segmen 'Consumer' kemungkinan besar adalah bagian terbesar, yang menunjukkan bahwa pasar ritel adalah pendorong utama penjualan. Kita bisa menggunakan filter untuk melihat apakah segmen 'Corporate' lebih dominan di tahun atau wilayah tertentu.
+            </p>
+        </div>
+
+        <div class="chart-container chart-container-main vis-4">
+            <h2>Visualisasi 4: Penjualan per Sub-Kategori (Produk)</h2>
+            <canvas id="subCategoryChart"></canvas>
+            <p class="explanation">
+                Ini adalah grafik paling detail. Kita bisa langsung mengidentifikasi produk "bintang" (seperti 'Phones' dan 'Chairs') yang menghasilkan sebagian besar pendapatan, dan produk "kurang laku" (seperti 'Fasteners' atau 'Labels') yang kontribusinya sangat kecil. Ini sangat berguna untuk manajemen inventaris dan fokus promosi.
+            </p>
+        </div>
+
+    </div> <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+    
+    <script src="script.js"></script>
+
+</body>
+</html>
